@@ -532,17 +532,17 @@ Needs review
 > StripOffsets inconsistent with StripByteCounts: \<len> != \<stripByteCounts.length>
 
 ### Details
-Needs review
+This error message is triggered when tags 273 (StripOffsets) and 279 (StripByteCounts) do not agree on the number of values, i.e., on the number of strips, contained in the image. Consistency and accuracy of both tags are essential to parse and display the image data.
 
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_28&type=code)
 * Examples: Needed
 
 ### Impact
-Needs review
+Middle to critical, as the image may be partially or entirely unreadable. Impact is described in the following blog post:  Lindlar, Micky. “Troubles with TIFF: StripOffsets Inconsistent with StripByteCounts.” OPF Blogs, April 12, 2020. https://openpreservation.org/blogs/troubles-with-tiff-stripoffsets-inconsistent-with-stripbytecounts/.
 
 ### Remediation
-Needs review
+In some cases, if the image strips data is stored contiguously, it might be possible to fix the file. The fix is described in the following blog post: Caron, Bertrand. “When Stars and Strips Align: Fixing the StripOffsets TIFF Tag.” OPF Blogs, July 30, 2025. https://openpreservation.org/blogs/when-stars-and-strips-align-fixing-the-stripoffsets-tiff-tag/.
 
 
 ## TIFF-HUL-29
@@ -551,7 +551,7 @@ Needs review
 > Invalid strip offset
 
 ### Details
-Needs review
+This error is usually returned when a strip offset is invalid, e.g., because it is greater than the file's last offset.
 
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_29&type=code)
