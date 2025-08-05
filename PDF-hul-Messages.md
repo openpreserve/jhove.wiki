@@ -2303,7 +2303,7 @@ Needs review
 > Document page tree not found
 
 ### Details
-The document catalogue is missing its mandatory "Pages" entry. The entry must be a reference to the page tree node dictionary that is root of the document's page tree.
+The document catalogue is missing its mandatory "Pages" entry, or the offset of the /Pages object in the cross-reference table is wrong. The entry must be a reference to the page tree node dictionary that is root of the document's page tree.
 
 * Type: PdfInvalidException
 * Source location: [Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20PDF_HUL_95&type=code)
@@ -2315,10 +2315,15 @@ The document catalogue is missing its mandatory "Pages" entry. The entry must be
 
 
 ### Impact
-Needs review
+Probably low if the error is triggered by a wrong offset of the /Pages object, as viewers are lax about object offsets.
+
+Needs review in the other cases.
 
 ### Remediation
-Needs review
+If the error is triggered by a wrong offset of the /Pages object, correcting manually the offset of the /Pages offset in the cross-reference table may solve the problem.
+
+Needs review in the other cases.
+
 
 
 ## PDF-HUL-96
