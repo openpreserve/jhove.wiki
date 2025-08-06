@@ -465,7 +465,7 @@ Needs review
 > Invalid page label node
 
 ### Details
-An unexpected error occured when processing the page lable number tree.
+An unexpected error occurred when processing the page label number tree.
 
 * Type: PdfInvalidException
 * Source location: [Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20PDF_HUL_20&type=code)
