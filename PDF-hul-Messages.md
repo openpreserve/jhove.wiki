@@ -508,7 +508,7 @@ https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf 
 Potentially critical: on an example of such a PDF, the page from where the annotation was referenced was not displayed at all in certain versions of Adobe Reader. On Gnome Evince, the problem affected also the following pages.
 
 ### Remediation
-In the case where the value is a single object reference instead of an array, editing the file with an hexadecimal editor or `vim -b`, a,d enclosing the object reference between square brackets may solve the problem.
+In the case where the value is a single object reference instead of an array, editing the file with an hexadecimal editor or `vim -b`, and enclosing the object reference between square brackets may solve the problem.
 
 
 ## PDF-HUL-22
