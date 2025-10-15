@@ -129,11 +129,9 @@ Needs review
 > Type mismatch for tag \<tag>; expecting \<expected>, saw \<type>
 
 ### Details
-Needs review
-
 * Type: TiffException
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_7&type=code)
-* Examples: [1](https://www.rawsamples.ch/raws/nikon/RAW_NIKON_COOLPIX_P7100.NRW), [2](https://drive.google.com/open?id=0Bxn2YxzZ-3xCMEFlUmdnWVlSNWs)
+* Examples: [1](https://www.rawsamples.ch/raws/nikon/RAW_NIKON_COOLPIX_P7100.NRW), [2](https://drive.google.com/open?id=0Bxn2YxzZ-3xCMEFlUmdnWVlSNWs), [3](https://github.com/marhop/literate-binary/blob/master/examples/tiff/jhove/tiff-hul-7.md)
 
 ### Impact
 It depends, but at least medium.
@@ -145,7 +143,7 @@ However, since the types of the common TIFF tags are well-known from the respect
 ### Remediation
 Options:
 
-* In the affected IFD entry, set the type to the correct value, if necessary adapt the count value (because values of different types may differ in size), and watch out for pad bytes. This can be done in a hex editor (tedious and *very* error-prone) or with a script     (slightly less tedious and error-prone).
+* In the affected IFD entry, set the type to the correct value, if necessary adapt the count value (because values of different types may differ in size), and watch out for pad bytes. This can be done in a hex editor (tedious and *very* error-prone) or with a script (slightly less tedious and error-prone).
 * Copy the affected tag to itself with [ExifTool](https://exiftool.org/) (`exiftool '-XResolution<XResolution' a.tif`); in many cases this will set the correct type. (But not in all cases: some tags are not writable by ExifTool.)
 
 
@@ -155,11 +153,9 @@ Options:
 > Type mismatch for tag \<tag>; expecting \<type1> or ,\<type2>, saw \<type>
 
 ### Details
-Needs review
-
 * Type: TiffException
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_8&type=code)
-* Examples: Needed
+* Examples: [1](https://github.com/marhop/literate-binary/blob/master/examples/tiff/jhove/tiff-hul-8.md)
 
 ### Impact
 Same as [TIFF-HUL-7](https://github.com/openpreserve/jhove/wiki/TIFF-hul-Messages#tiff-hul-7).
