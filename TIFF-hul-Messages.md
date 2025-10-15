@@ -47,13 +47,18 @@ Needs review
 
 * Type: ErrorMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_3&type=code)
-* Examples: [1](https://www.rawsamples.ch/raws/nikon/d60/RAW_NIKON_D60.NEF)
+* Examples: [1](https://www.rawsamples.ch/raws/nikon/d60/RAW_NIKON_D60.NEF), [2](https://github.com/marhop/literate-binary/blob/master/examples/tiff/jhove/tiff-hul-3.md)
 
 ### Impact
-Needs review
+Each TIFF tag has a type (like BYTE, ASCII, SHORT, ...) that determines how its content should be interpreted. Generally, if the type of a tag is set to an unknown (i.e., not defined by any specification) value its content cannot be interpreted correctly, meaning that a viewer will not be able to read data from the tag. Depending on the significance of a tag this may or may not prevent the file from being displayed.
+
+However, since the types of the common TIFF tags are well-known from the respective specifications ([TIFF](https://www.adobe.io/content/dam/udp/en/open/standards/tiff/TIFF6.pdf) of course, but also other specifications like [XMP](https://www.adobe.com/devnet/xmp.html)) some viewers might just (silently) ignore unknown types in a TIFF file and use the correct types from the specifications instead, thus being able to display files despite this error. But obviously, this is nothing one should rely on in the long run ...
 
 ### Remediation
-Needs review
+Options:
+
+* In the affected IFD entry, set the type to the correct value, if necessary adapt the count value (because values of different types may differ in size), and watch out for pad bytes. This can be done in a hex editor (tedious and *very* error-prone) or with a script (slightly less tedious and error-prone), but is advisable only in simple cases.
+* Copy the affected tag to itself with [ExifTool](https://exiftool.org/) (`exiftool '-XResolution<XResolution' a.tif`); in many cases this will set the correct type. (But not in all cases: some tags are not writable by ExifTool.)
 
 
 ## TIFF-HUL-4
@@ -137,7 +142,7 @@ It depends, but at least medium.
 
 Each TIFF tag has a type (like BYTE, ASCII, SHORT, ...) that determines how its content should be interpreted. Generally, if the type of a tag is set to the wrong value its content cannot be interpreted correctly meaning that a viewer will read nonsense from the tag.    Depending on the significance of a tag this may or may not prevent the file from being displayed.
 
-However, since the types of the common TIFF tags are well-known from the respective specifications ([TIFF](https://www.adobe.io/content/dam/udp/en/open/standards/tiff/TIFF6.pdf) of course, but also other specifications like [XMP](https://www.adobe.com/devnet/xmp.html))  some viewers might just (silently) ignore wrong types in a TIFF file and use the correct types from the specifications instead, thus being able to display files despite this error. But obviously, this is nothing one should rely on in the long run ...
+However, since the types of the common TIFF tags are well-known from the respective specifications ([TIFF](https://www.adobe.io/content/dam/udp/en/open/standards/tiff/TIFF6.pdf) of course, but also other specifications like [XMP](https://www.adobe.com/devnet/xmp.html)) some viewers might just (silently) ignore wrong types in a TIFF file and use the correct types from the specifications instead, thus being able to display files despite this error. But obviously, this is nothing one should rely on in the long run ...
 
 ### Remediation
 Options:
