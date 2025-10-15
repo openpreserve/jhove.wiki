@@ -514,17 +514,15 @@ In general, this error can only be fixed by manual analysis and repair - if at a
 > StripByteCounts not defined
 
 ### Details
-Needs review
-
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_27&type=code)
-* Examples: Needed
+* Examples: [1](https://github.com/marhop/literate-binary/blob/master/examples/tiff/jhove/tiff-hul-27.md)
 
 ### Impact
-Needs review
+Image data in a TIFF file can be organized in separate chunks of bytes called strips. The StripByteCounts tag records the size of each strip (i.e., the number of bytes in it). This information is required to correctly render the file, so if this tag is missing this is (apart from violating the TIFF specification, according to which this tag is required) a serious problem. However, TIFF viewer software *might* still be able to render the image because the missing StripByteCounts data can sometimes be calculated based on information present in other TIFF tags - this is nothing one should rely on though.
 
 ### Remediation
-Needs review
+In general, this error can only be fixed by manual analysis and repair.
 
 
 ## TIFF-HUL-28
