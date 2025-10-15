@@ -535,7 +535,7 @@ This error message is triggered when tags 273 (StripOffsets) and 279 (StripByteC
 
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_28&type=code)
-* Examples: Needed
+* Examples: `stripoffsets-short-1.tif` from the files attached to [this issue](https://github.com/exiftool/exiftool/issues/52)
 
 ### Impact
 Middle to critical, as the image may be partially or entirely unreadable. Impact is described in the following blog post:  Lindlar, Micky. “Troubles with TIFF: StripOffsets Inconsistent with StripByteCounts.” OPF Blogs, April 12, 2020. https://openpreservation.org/blogs/troubles-with-tiff-stripoffsets-inconsistent-with-stripbytecounts/.
@@ -554,7 +554,9 @@ This error is usually returned when a strip offset is invalid, e.g., because it 
 
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_29&type=code)
-* Examples: [1](http://www.rawsamples.ch/raws/hasselblad/RAW_HASSELBLAD_IXPRESS_CF132.3FR)
+* Examples:
+  * [1](http://www.rawsamples.ch/raws/hasselblad/RAW_HASSELBLAD_IXPRESS_CF132.3FR)
+  * `stripoffsets-short-1.tif` from the files attached to [this issue](https://github.com/exiftool/exiftool/issues/52)
 
 ### Impact
 Needs review
