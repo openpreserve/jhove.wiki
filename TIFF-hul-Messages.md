@@ -43,8 +43,6 @@ Needs review
 > Unknown data type
 
 ### Details
-Needs review
-
 * Type: ErrorMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_3&type=code)
 * Examples: [1](https://www.rawsamples.ch/raws/nikon/d60/RAW_NIKON_D60.NEF), [2](https://github.com/marhop/literate-binary/blob/master/examples/tiff/jhove/tiff-hul-3.md)
