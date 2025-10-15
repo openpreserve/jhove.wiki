@@ -497,17 +497,15 @@ Needs review
 > StripOffsets not defined
 
 ### Details
-Needs review
-
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_26&type=code)
-* Examples: Needed
+* Examples: [1](https://github.com/marhop/literate-binary/blob/master/examples/tiff/jhove/tiff-hul-26.md)
 
 ### Impact
-Needs review
+The StripOffsets tag tells viewer software where exactly the actual image data is located in a TIFF file. Without this information it is next to impossible to render the file.
 
 ### Remediation
-Needs review
+In general, this error can only be fixed by manual analysis and repair - if at all.
 
 
 ## TIFF-HUL-27
