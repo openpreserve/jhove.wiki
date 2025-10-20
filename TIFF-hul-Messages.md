@@ -1151,17 +1151,17 @@ Needs review
 > More than 50 IFDs in chain, probably an infinite loop
 
 ### Details
-Needs review
-
 * Type: TiffException
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_60&type=code)
-* Examples: Needed
+* Examples: [1](https://github.com/marhop/literate-binary/blob/master/examples/tiff/jhove/tiff-hul-60.md)
 
 ### Impact
-Needs review
+A TIFF file must have at least one IFD, or Image File Directory; this is the central data structure of every image. While many TIFF files have exactly one IFD, it is possible to include multiple IFDs in the same file. This is used for example to implement multi page TIFF files (e.g., scanned documents) where each page has its own IFD. The IFDs in this case form a linked list starting from the first IFD like this: `IFD0 → IFD1 → IFD2 → ...` However, if any IFD in this list does not link to its successor but to a previous IFD (e.g., `IFD2 → IFD0`) or to itself (e.g., `IFD0 → IFD0`) this creates an infinite loop of IFDs which can easily confuse TIFF viewer software, up to the point where the image(s) will not be rendered.
+
+However, while an actual infinite loop of IFDs is definitely a problem (and also a violation of the TIFF specification because creating such a loop requires the same pointer to be used in two different places, showing utter disrespect for the "No Duplicate Pointers. No data should be referenced from more than one place." rule on page 26 of the [TIFF 6.0 specification](https://archive.org/details/TIFF6)), even a very long chain of IFDs does not per se violate the TIFF specification as long as it does not include circular (and thus, duplicate) references. So this error does not necessarily indicate a problem but might only be thrown because of a long, but perfectly legal, list of IFDs in a multi page TIFF file with more than 50 pages.
 
 ### Remediation
-Needs review
+It depends. None required in case of a false alarm (long multi page TIFF without actual infinite loop), manual investigation otherwise.
 
 
 ## TIFF-HUL-61
