@@ -2061,13 +2061,14 @@ JHOVE's approach to the document catalog is a little scattergun. Specifically he
 
 * Type: Error Message, Malformed
 * Source location: [Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20PDF_HUL_85&type=code)
-* Examples: [1](https://drive.google.com/open?id=0Bxn2YxzZ-3xCdi10RGM4Y3lqdVU), [2](http://wiki.opf-labs.org/download/attachments/101613571/SIP179680_ReColl-146381_eth-25337-01.pdf)
+* Examples: 
 
 ### References
  - PDF 1.6: https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.6.pdf | 3.6.1
 https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.6.pdf | 3.4.4
  - PDF 1.7: https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf | 7.7.2
 https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf | 7.5.5
+- PDF 2.0: https://pdfa.org/resource/iso-32000-2/ | 7.5.5, 7.7.2
 
 
 ### Impact
