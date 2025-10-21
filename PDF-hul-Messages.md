@@ -1082,7 +1082,7 @@ This indicates an issue with a stream dictionary's "Filter" (or deprecated "FFil
 Note that for JHOVE versions up to including 1.28, this error message was also a false positive for filter arrays such as "/Filter[/FlateDecode/DCTDecode]".
 
 * Type: PdfMalformedException
-* Source location: [Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20PDF_HUL_45&type=code)
+* Source location: [PdfStream.java](https://github.com/openpreserve/jhove/blob/53c8abe8234d4e6d589d33be8a48136678ba1058/jhove-modules/pdf-hul/src/main/java/edu/harvard/hul/ois/jhove/module/pdf/PdfStream.java#L203)
 
 
 ### References
