@@ -5,7 +5,7 @@
 > Premature EOF
 
 ### Details
-Needs review
+This error may be triggered by an IFD entry whose value offset is out of the file boundaries. In that case, the offset provided by JHOVE in the error report is the wrong value offset.
 
 * Type: TiffException
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_1&type=code)
