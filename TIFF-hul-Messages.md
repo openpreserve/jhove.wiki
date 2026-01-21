@@ -24,18 +24,21 @@ Needs review
 > Tag `<tag-number>` out of sequence
 
 ### Details
-Needs review
+This issue may be triggered if the tags are not listed in a strict ascending order. This issue is described in the following blog post:  Lindlar, Micky. “Troubles with TIFF: Tag 270 out of sequence” OPF Blogs, March 19, 2020. https://openpreservation.org/blogs/troubles-with-tiff-tag-270-out-of-sequence/.
+
+In TIFF-hul, Rel. 1.9.5, the error might also be triggered if the number of IFD entries (i.e., fields) in the IFD header is higher than the actual number of IFD entries.
 
 * Type: ErrorMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_2&type=code)
 * Examples: [1](http://www.rawsamples.ch/raws/sony/a350/RAW_SONY_A350.ARW)
 
 ### Impact
-Needs review
+Low, in the case of one tag being out of sequence. It might be critical though if the error is triggered because of a wrong number of IFD entries.
 
 ### Remediation
-Needs review
+One option is to rewrite the misplaced tag with exiftool. The process is described in the blog post mentioned in the Details section.
 
+If the error is triggered by a wrong number of IFD entries in the IFD header, correcting that number in a hexadecimal editor may resolve the problem.
 
 ## TIFF-HUL-3
 
@@ -43,6 +46,8 @@ Needs review
 > Unknown data type
 
 ### Details
+In TIFF-hul, Rel. 1.9.5, the error might be triggered if the number of IFD entries (i.e., fields) in the IFD header is higher than the actual number of IFD entries.
+
 * Type: ErrorMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_3&type=code)
 * Examples: [1](https://www.rawsamples.ch/raws/nikon/d60/RAW_NIKON_D60.NEF), [2](https://github.com/marhop/literate-binary/blob/master/examples/tiff/jhove/tiff-hul-3.md)
@@ -58,6 +63,7 @@ Options:
 * In the affected IFD entry, set the type to the correct value, if necessary adapt the count value (because values of different types may differ in size), and watch out for pad bytes. This can be done in a hex editor (tedious and *very* error-prone) or with a script (slightly less tedious and error-prone), but is advisable only in simple cases.
 * Copy the affected tag to itself with [ExifTool](https://exiftool.org/) (`exiftool '-XResolution<XResolution' a.tif`); in many cases this will set the correct type. (But not in all cases: some tags are not writable by ExifTool.)
 
+If the error is triggered by a wrong number of IFD entries in the IFD header, correcting that number in a hexadecimal editor may resolve the problem.
 
 ## TIFF-HUL-4
 
