@@ -2800,6 +2800,8 @@ Needs review
 ### Details
 An item in a page's annotations array ("Annots") does not point to a dictionary. Each item in an annotation array should point to an annotation dictionary containing that annotation's details.
 
+Until at least v. 1.34, JHOVE may return this error when the annotation object is compressed and referenced from a [cross-reference stream](PDF-HUL-114). **This is a false positive and can be ignored.** If this is the case, the offset provided by JHOVE points to a reference to the compressed object (e.g., if the offset points to object reference '592 0 R", you can check if it is compressed and validate this assumption by running `qpdf --show-xref mypdf.pdf` and search for object 592). This [issue](https://github.com/openpreserve/jhove/issues/1094) is identified - when HOVE's behaviour is corrected, this paragraph should be deleted.
+
 * Type: PdfInvalidException
 * Source location: [Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20PDF_HUL_114&type=code)
 * Examples: [1](https://github.com/mozilla/pdf.js/blob/master/test/pdfs/annotation-text-without-popup.pdf)
