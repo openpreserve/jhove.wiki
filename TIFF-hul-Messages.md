@@ -1020,14 +1020,14 @@ Needs review
 > Invalid DateTime length: \<dateTime>
 
 ### Details
-Number of values must be 20.
+The date and time format must be "YYYY:MM:DD HH:MM:SS", which is 20 characters long, including a final null byte. In this case, the value is not 20 ASCII characters long.
 
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_53&type=code)
 * Examples: Needed
 
 ### Impact
-Needs review
+Minor, as far as we know. The only impact would be that some tools would not be able to parse the date and would not return it.
 
 ### Remediation
 Needs review
