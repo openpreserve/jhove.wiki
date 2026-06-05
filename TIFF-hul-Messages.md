@@ -1176,18 +1176,21 @@ It depends. None required in case of a false alarm (long multi page TIFF without
 > TIFF compression scheme 6 is deprecated
 
 ### Details
-Needs review
+At least one IFD (image stream) inside the TIFF file has a [TIFF tag 259 ("Compression value")](https://web.archive.org/web/20190627040943/http://www.awaresystems.be/imaging/tiff/tifftags/compression.html) with a value of "6" ('old-style' JPEG). This is allowed in the TIFF 6.0 specification, but a [technical note published on March 17th 1995](https://alternatiff.com/resources/DftTIFF_TN2_JPEG.pdf) recommends using a new design to embed JPEG image streams into TIFF files (tag 259 = "7").
+
+A recent version of GIMP (v. 2.10.36) appears to generate TIFFs with a thumbnail image that uses 'old-style' JPEG embedding. This may trigger TIFF-hul-61.
 
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_61&type=code)
 * Examples: [1](https://www.rawsamples.ch/raws/nikon/d60/RAW_NIKON_D60.NEF)
 
 ### Impact
-Needs review
+No impact was noticed so far. Though "old-style" JPEG embedding is deprecated, the technical note says that "Readers that need to handle
+existing 6.0 JPEG files may read both old and new files, using whatever interpretation of the 6.0 spec they did before."
 
 ### Remediation
-Needs review
 
+Needs review.
 
 ## TIFF-HUL-62
 
