@@ -326,6 +326,7 @@ There was an I/O error resolving the object for one of the entries, "Names", "Ki
 ### References
  - PDF 1.6: https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.6.pdf | 3.8.5
  - PDF 1.7: https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf | 7.9.6
+ - PDF 2.0: https://www.pdfa-inc.org/product/iso-32000-22020-document-management-portable-document-format-part-2-pdf-2-0-sponsored/ | 7.9.7
 
 
 ### Impact
@@ -419,19 +420,23 @@ The "Nums" entry of a page label leaf node is missing. JHOVE seems to have munge
 * Source location: [Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20PDF_HUL_18&type=code)
 * Examples: Needed
 
+This appears to be a false positive. Investigated files so far do include Nums entries. To test the PageLabel strucutre, you can find the PageLabels entries in the document catalog and investigate the referenced Kids from there onwards. PageLabels are organized in labelling ranges (kid = page labelling range), which shall not overlap. Labelling ranges themselves are captured as number trees, which contain Limits and Nums dictionaries.
+
 ### References
  - PDF 1.6: https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.6.pdf | 8.3.1
 https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.6.pdf | 3.8.6
  - PDF 1.7: https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf | 12.4.2
 https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf | 7.9.7
+- PDF 2.0: https://www.pdfa-inc.org/product/iso-32000-22020-document-management-portable-document-format-part-2-pdf-2-0-sponsored/ | 12.4.2
 
 
 ### Impact
-Needs review
+Low
+
+PageLabels do not impact the content of a PDF page object itself, but rather how it is reference in the navigation view within a PDF reader. 
 
 ### Remediation
-Needs review
-
+None as it appears to be a false positive. This needs further investigation.
 
 ## PDF-HUL-19
 
