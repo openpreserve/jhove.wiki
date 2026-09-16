@@ -3629,18 +3629,17 @@ Needs review
 > Invalid indirect destination - referenced object `<object>` cannot be found
 
 ### Details
-The Destination was not found for an annotation that is referenced in the document
-This error is never reported in the output, because the Message is included with [PDF-HUL-122](https://github.com/openpreserve/jhove/wiki/PDF-hul-Messages#pdf-hul-122).
+The Destination was not found for an annotation that is referenced in the document, i.e., the value of a /D key in an annotation dictionary is not found in any /Names dictionary. JHOVE reports only one offset, even if this error happens multiple times in the PDF.
 
 * Type: PdfInvalidException
 * Source location: [Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20PDF_HUL_149&type=code)
 * Examples: [1](http://wiki.opf-labs.org/download/attachments/101613571/SIP110204_ReColl-124480_1-s2.0-S0370269317301144-main.pdf), [2 see Isartor test suite manual.pdf](https://www.pdfa.org/isartor-test-suite-terms-of-use-download/)
 
 ### Impact
-Needs review
+The identified impact so far is medium: internal links may not work, as the destination is not associated with a specific object.
 
 ### Remediation
-Needs review
+If the right destination of the annotation can be determined, the value of the /D key can be edited. This may nevertheless be time-consuming and error-prone if there are multiple annotations to fix. In addition, it will require recalculation of all the offset with tools like `mutool clean`, which might have side effects.
 
 ## PDF-HUL-150
 
