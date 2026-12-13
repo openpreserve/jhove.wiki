@@ -906,7 +906,7 @@ Needs review
 > CellLength tag not permitted when Threshholding not 2
 
 ### Details
-Needs review
+The Threshholding tag applies to black and white images representing shades of grey. It is used to specify which technique was used to convert from shades of grey to black and white. If it was an ordered dither or halftone technique, the cell length and cell width of the matrix used should be specified. If no dithering or halftoning method was used (value of Threshholding = 1) or if the method used was a randomized process (value of Threshholding = 3), tags Cell width (264) and Cell length (265) are not applicable and should not be used.
 
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_47&type=code)
@@ -916,7 +916,7 @@ Needs review
 Needs review
 
 ### Remediation
-Needs review
+CellLength and CellWidth tags can be deleted from the image with exiftool by running `exiftool -CellWidth= -CellLength= myImage.tiff`. If the TIFF tags do not apply to the image (e.g., if the image is not black and white), the Threshholding tag can also be deleted. Nevertheless, ignoring the error is probably a better approach unless a negative impact is identified.
 
 
 ## TIFF-HUL-48
