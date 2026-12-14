@@ -910,7 +910,7 @@ The Threshholding tag applies to black and white images representing shades of g
 
 * Type: InfoMessage
 * Source location:[Search Source](https://github.com/search?q=repo%3Aopenpreserve%2Fjhove%20TIFF_HUL_47&type=code)
-* Examples: Needed
+* Examples: [JAGUAR.TIF](https://github.com/openpreserve/format-corpus/blob/master/jhove-errors/TIFF-HUL-47/JAGUAR.TIF)
 
 ### Impact
 Needs review
